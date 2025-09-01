@@ -1,0 +1,51 @@
+{
+  "name": "rentalhub-saas",
+  "version": "1.0.0",
+  "description": "RentalHub - A SaaS platform for property owners to create stunning rental websites with static site generation",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "admin-dashboard",
+    "property-template",
+    "shared"
+  ],
+  "scripts": {
+    "cleanup": "node scripts/cleanup.js",
+    "start-dev": "powershell -ExecutionPolicy Bypass -File scripts/start-dev.ps1",
+    "dev": "npm run cleanup && concurrently \"npm run dev:backend\" \"npm run dev:admin\" \"npm run dev:template\"",
+    "dev:safe": "npm run cleanup && sleep 2 && npm run dev",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:admin": "npm run dev --workspace=admin-dashboard",
+    "dev:template": "npm run dev --workspace=property-template",
+    "build": "npm run build --workspace=backend && npm run build --workspace=admin-dashboard && npm run build --workspace=property-template",
+    "build:backend": "npm run build --workspace=backend",
+    "build:admin": "npm run build --workspace=admin-dashboard",
+    "build:template": "npm run build --workspace=property-template",
+    "start": "npm run start --workspace=backend",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "type-check": "npm run type-check --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "author": "",
+  "license": "MIT",
+  "keywords": [
+    "saas",
+    "property-rental",
+    "nextjs",
+    "express",
+    "static-site-generation",
+    "booking-system"
+  ],
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  }
+}

@@ -1,0 +1,65 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Cleanup Processes",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"cleanup"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			}
+		},
+		{
+			"label": "Start Development Servers",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"group": "build",
+			"isBackground": true,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "new"
+			},
+			"dependsOn": "Cleanup Processes"
+		},
+		{
+			"label": "Safe Start Development Servers",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"cleanup"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"dependsOrder": "sequence",
+			"dependsOn": [
+				{
+					"id": "Start Development Servers",
+					"dependsOrder": "sequence"
+				}
+			]
+		}
+	]
+}
